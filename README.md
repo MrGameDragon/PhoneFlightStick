@@ -48,7 +48,7 @@
 1. 进入 Settings（设置）→ Controls（控制），选 XPlane Stick。
 2. 绑定轴，具体名称可能略有不同：
 | 手机操作 | 搜索 |
-|---|------|
+|---|---|
 | 摇杆左右 | ailerons axis |
 | 摇杆上下 | elevator axis |
 | 油门条 | throttle axis |
