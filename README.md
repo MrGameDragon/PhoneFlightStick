@@ -1,6 +1,7 @@
 # Phone Flight Stick for X-Plane
-把安卓手机变成 X-Plane 的飞行摇杆。非官方项目,与 X-Plane 开发商无关。
+把安卓手机变成 X-Plane&微软飞行 的飞行摇杆。非官方项目,与 X-Plane 开发商无关。
 !!仅支持win11电脑
+!!微软飞行仅支持蓝牙连接
 
 ## 安卓手机
 ## Wi-Fi
@@ -14,7 +15,7 @@
 4. App 显示“蓝牙已连接”后，启动 X-Plane。
 5. 打开 “Settings → Joystick”，Device 选 **XPlane Stick**。
 
-**设置轴**
+**设置轴 (Xplane)**
 
 关掉手机的倾斜操控，一次只动一个控件，看哪条蓝色进度条移动，再给那条轴选功能：
 
@@ -43,6 +44,18 @@
 
 按手机上的键时，对应编号会亮起，可以用来核对。全部设好后点 **Done**，先在地面上试一遍。
 
+##**设置轴&按钮 (微软飞行)**
+1. 进入 Settings（设置）→ Controls（控制），选 XPlane Stick。
+2. 绑定轴，具体名称可能略有不同：
+| 手机操作 | 搜索 |
+|---|------|
+| 摇杆左右 | ailerons axis |
+| 摇杆上下 | elevator axis |
+| 油门条 | throttle axis |
+| 方向舵条 | rudder axis |
+
+3. 绑定按钮：gear、flaps（decrease / increase）、parking brake、elevator trim（up / down）、reverse thrust。
+
 ## 苹果手机 （！！仅支持wifi连接）
 用 Safari 打开网页版
 
@@ -58,8 +71,9 @@ Wi-Fi 模式没有密码,同一网络的人可以操控;App 会信任你输入�
 蓝牙连接在 HONOR 200 Smart (Android 15) 上可被 X-Plane 识别。其他功能和机型未充分测试。
 
 # Phone Flight Stick for X-Plane
-Turn your Android phone into an X-Plane flight joystick. Unofficial project, not affiliated with X-Plane developers.
+Turn your Android phone into an X-Plane&MSFS flight joystick. Unofficial project, not affiliated with X-Plane developers.
 !!Only supports win11 computers
+!!MSFS Only support Bluetooth connection
 
 ## Android phone
 ##Wi-Fi
