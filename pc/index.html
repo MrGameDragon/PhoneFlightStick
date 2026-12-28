@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>X-Plane 手机摇杆</title>
+<style>
+*{box-sizing:border-box;margin:0;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;touch-action:none;background:#14181c;color:#eef2f4;font:14px system-ui,sans-serif}
+main{display:grid;height:100%;gap:12px;padding:12px max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left));
+grid-template:"thr top stick" auto "thr btns stick" 1fr "thr rud stick" 60px / 84px 1fr minmax(0,44vw)}
+.pad{position:relative;overflow:hidden;background:#0b0e11;border:3px solid #3b444c;border-radius:18px;touch-action:none;box-shadow:inset 0 0 18px #000}
+.pad span{position:absolute;left:0;right:0;top:7px;text-align:center;font-size:12px;text-shadow:0 1px 3px #000;pointer-events:none}
+.pad i{position:absolute;z-index:2;width:52px;height:52px;margin:-26px;border-radius:50%;border:4px solid #ffb000;background:#14181c99;box-shadow:0 3px 10px #000a;pointer-events:none}
+.pad i::after{content:"";position:absolute;inset:18px;border-radius:50%;background:#ffb000}
+#thr{grid-area:thr}
+#thr::before{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--v,0%);background:linear-gradient(#ffb000,#a85d00);opacity:.55}
+#thr i{width:70px;height:28px;margin:-14px -35px;border:0;border-radius:6px;background:repeating-linear-gradient(#e8edf0 0 4px,#8d99a3 4px 6px)}
+#thr i::after{display:none}
+#thr b{position:absolute;bottom:8px;left:0;right:0;text-align:center;text-shadow:0 1px 3px #000}
+#stick{grid-area:stick;background:#000}
+.adi{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.roll{transform:rotate(calc(var(--r,0)*-35deg))}.pitch{transform:translateY(calc(var(--p,0)*80px))}
+#stick span{top:auto;bottom:7px;z-index:1}
+#stick i{width:40px;height:40px;margin:-20px;border:2px solid #fff8;background:none;box-shadow:none}#stick i::after{display:none}
+#rud{grid-area:rud;background:repeating-linear-gradient(90deg,#0000 0 calc(10% - 2px),#3b444c calc(10% - 2px) 10%) #0b0e11}
+#rud span{text-align:left;left:12px;top:19px}
+#top{grid-area:top;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#st{font-size:12px;color:#7ee0a0}
+#btns{grid-area:btns;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{background:linear-gradient(#333d45,#232a30);color:inherit;border:1px solid #47525b;border-radius:10px;font:inherit;padding:8px;box-shadow:0 3px 0 #000}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
+button:active,button.on{background:#ffb000;color:#14181c}
+@media(orientation:portrait){main{grid-template:"top top" auto "btns btns" auto "thr stick" 1fr "rud rud" 70px / 90px 1fr}}
+</style>
+<main>
+  <div id="top"><button id="lang">EN</button><button id="tilt">倾斜操控:关</button><button id="center">回中校准</button><b id="st">连接中</b></div>
+  <div id="btns">
+    <button data-c="flapsUp">收襟翼</button><button data-c="flapsDown">放襟翼</button>
+    <button data-c="trimDown">配平低头</button><button data-c="trimUp">配平抬头</button>
+    <button data-c="gear">起落架</button><button data-c="brake">停机刹车</button>
+    <button data-c="reverse" style="grid-column:1/-1">反推 开/关</button>
+  </div>
+  <div class="pad" id="thr"><span>油门</span><b id="pct">0%</b><i></i></div>
+  <div class="pad" id="stick"><svg class="adi" viewBox="-190 -190 380 380" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#0a4fa8"/><stop offset="1" stop-color="#3d9be0"/></linearGradient></defs><g class="roll"><g class="pitch"><rect x="-600" y="-600" width="1200" height="600" fill="url(#sk)"/><rect x="-600" y="0" width="1200" height="600" fill="#7a4a21"/><path d="M-600 0L600 0" stroke="#fff" stroke-width="3"/><g fill="#fff" font-size="15" text-anchor="middle"><path d="M-40 80L40 80" stroke="#fff" stroke-width="2.5"/><text x="-56" y="85">20</text><text x="56" y="85">20</text><path d="M-11 70L11 70" stroke="#fff" stroke-width="2.5"/><path d="M-22 60L22 60" stroke="#fff" stroke-width="2.5"/><path d="M-11 50L11 50" stroke="#fff" stroke-width="2.5"/><path d="M-40 40L40 40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="45">10</text><text x="56" y="45">10</text><path d="M-11 30L11 30" stroke="#fff" stroke-width="2.5"/><path d="M-22 20L22 20" stroke="#fff" stroke-width="2.5"/><path d="M-11 10L11 10" stroke="#fff" stroke-width="2.5"/><path d="M-11 -10L11 -10" stroke="#fff" stroke-width="2.5"/><path d="M-22 -20L22 -20" stroke="#fff" stroke-width="2.5"/><path d="M-11 -30L11 -30" stroke="#fff" stroke-width="2.5"/><path d="M-40 -40L40 -40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="-35">10</text><text x="56" y="-35">10</text><path d="M-11 -50L11 -50" stroke="#fff" stroke-width="2.5"/><path d="M-22 -60L22 -60" stroke="#fff" stroke-width="2.5"/><path d="M-11 -70L11 -70" stroke="#fff" stroke-width="2.5"/><path d="M-40 -80L40 -80" stroke="#fff" stroke-width="2.5"/><text x="-56" y="-75">20</text><text x="56" y="-75">20</text></g></g></g></svg><svg class="adi" viewBox="-190 -190 380 380"><path d="M-129.9 -75.0L-145.5 -84.0" stroke="#fff" stroke-width="2.5"/><path d="M-106.1 -106.1L-113.1 -113.1" stroke="#fff" stroke-width="2.5"/><path d="M-75.0 -129.9L-84.0 -145.5" stroke="#fff" stroke-width="2.5"/><path d="M-51.3 -141.0L-54.7 -150.4" stroke="#fff" stroke-width="2.5"/><path d="M-26.0 -147.7L-27.8 -157.6" stroke="#fff" stroke-width="2.5"/><path d="M26.0 -147.7L27.8 -157.6" stroke="#fff" stroke-width="2.5"/><path d="M51.3 -141.0L54.7 -150.4" stroke="#fff" stroke-width="2.5"/><path d="M75.0 -129.9L84.0 -145.5" stroke="#fff" stroke-width="2.5"/><path d="M106.1 -106.1L113.1 -113.1" stroke="#fff" stroke-width="2.5"/><path d="M129.9 -75.0L145.5 -84.0" stroke="#fff" stroke-width="2.5"/><path d="M-150 0" /><path d="M-129.9 -75" /><path d="M0 -150l-9 -15h18z" fill="#fff"/><g class="roll"><path d="M0 -149l-10 17h20z" fill="#ffd400" stroke="#000"/></g><g fill="#111" stroke="#ffd400" stroke-width="3"><path d="M-125 -5H-55V22H-65V5H-125Z"/><path d="M125 -5H55V22H65V5H125Z"/><rect x="-6" y="-6" width="12" height="12"/></g></svg><span>操纵杆(下拉抬头)</span><i></i></div>
+  <div class="pad" id="rud"><span>方向舵</span><i></i></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const EN = {'倾斜操控:关':'Tilt: off','倾斜操控:开':'Tilt: on','回中校准':'Center','连接中':'Connecting','已连接':'Connected','已断开,重连中':'Reconnecting',
+'收襟翼':'Flaps up','放襟翼':'Flaps down','配平低头':'Trim down','配平抬头':'Trim up','起落架':'Gear','停机刹车':'Park brake','反推 开/关':'Reverse on/off',
+'油门':'THR','操纵杆(下拉抬头)':'Stick (pull down = nose up)','方向舵':'Rudder','蓝牙已连接':'BT connected','蓝牙未连接':'BT disconnected','正在尝试连接电脑':'Connecting to PC','等待电脑连接':'Waiting for PC'};
+let lang; const T = s => lang === 'en' ? EN[s] || s : s;
+const set = (el, z) => { el.dataset.z = z; el.textContent = T(z); };
+function setLang(l) {
+  lang = l; document.documentElement.lang = l === 'en' ? 'en' : 'zh';
+  document.querySelectorAll('[data-z]').forEach(e => e.textContent = T(e.dataset.z));
+  document.getElementById('lang').textContent = l === 'en' ? '中文' : 'EN';
+  try { localStorage.lang = l; } catch (e) {}
+}
+const saved = () => { try { return localStorage.lang; } catch (e) {} };
+const guess = () => navigator.language.startsWith('zh') ? 'zh' : 'en';
+const st = z => set($('st'), z);
+let pitch = 0, roll = 0, yaw = 0, thr = null, tilt = false, raw = null, zero = null, ws;
+const clamp = v => Math.max(-1, Math.min(1, v));
+
+function connect() {
+  ws = new WebSocket(`wss://${location.host}/ws`);
+  ws.onopen = () => st('已连接');
+  ws.onclose = () => { st('已断开,重连中'); setTimeout(connect, 1500); };
+}
+connect();
+const send = o => ws.readyState === 1 && ws.send(JSON.stringify(o));
+setInterval(() => send({ pitch, roll, yaw, thr }), 33);
+
+function knob(el, x, y) {
+  const k = el.querySelector('i');
+  k.style.left = x * 100 + '%';
+  k.style.top = y * 100 + '%';
+  if (el.id === 'stick') { el.style.setProperty('--r', x * 2 - 1); el.style.setProperty('--p', y * 2 - 1); }
+  if (el.id === 'thr') { el.style.setProperty('--v', (1 - y) * 100 + '%'); $('pct').textContent = Math.round((1 - y) * 100) + '%'; }
+}
+function pad(el, move, end) {
+  let id = null;
+  const at = e => {
+    const r = el.getBoundingClientRect();
+    const f = v => Math.max(0, Math.min(1, v));
+    move(f((e.clientX - r.left) / r.width), f((e.clientY - r.top) / r.height));
+  };
+  el.onpointerdown = e => { id = e.pointerId; el.setPointerCapture(id); at(e); };
+  el.onpointermove = e => e.pointerId === id && at(e);
+  el.onpointerup = el.onpointercancel = e => { if (e.pointerId === id) { id = null; end && end(); } };
+}
+pad($('stick'),
+  (x, y) => { if (tilt) return; roll = x * 2 - 1; pitch = y * 2 - 1; knob($('stick'), x, y); },
+  () => { if (tilt) return; roll = pitch = 0; knob($('stick'), .5, .5); });
+pad($('rud'),
+  x => { yaw = x * 2 - 1; knob($('rud'), x, .5); },
+  () => { yaw = 0; knob($('rud'), .5, .5); });
+pad($('thr'), (x, y) => { thr = 1 - y; knob($('thr'), .5, y); });
+knob($('stick'), .5, .5); knob($('rud'), .5, .5); knob($('thr'), .5, 1);
+
+document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => send({ cmd: b.dataset.c }));
+
+function orient(e) {
+  if (e.beta === null) return;
+  const b = e.beta * Math.PI / 180, g = e.gamma * Math.PI / 180;
+  // 重力反方向在手机坐标系中的分量
+  const x = -Math.cos(b) * Math.sin(g), y = Math.sin(b), z = Math.cos(b) * Math.cos(g);
+  const a = screen.orientation?.angle ?? window.orientation ?? 0;
+  const [right, up] = a === 90 ? [-y, x] : (a === 270 || a === -90) ? [y, -x] : a === 180 ? [-x, -y] : [x, y];
+  raw = { r: Math.atan2(-right, Math.hypot(up, z)), p: Math.atan2(up, z) };
+  if (!tilt) return;
+  zero ??= raw;
+  roll = clamp((raw.r - zero.r) / (35 * Math.PI / 180));   // 倾斜35度 = 满舵
+  pitch = clamp((raw.p - zero.p) / (25 * Math.PI / 180));  // 倾斜25度 = 满杆
+  knob($('stick'), (roll + 1) / 2, (pitch + 1) / 2);
+}
+$('tilt').onclick = async () => {
+  if (!tilt && window.DeviceOrientationEvent?.requestPermission &&
+      await DeviceOrientationEvent.requestPermission() !== 'granted') return;
+  tilt = !tilt; zero = null; roll = pitch = 0; knob($('stick'), .5, .5);
+  set($('tilt'), '倾斜操控:' + (tilt ? '开' : '关'));
+  $('tilt').classList.toggle('on', tilt);
+  addEventListener('deviceorientation', orient);
+  if (tilt) document.documentElement.requestFullscreen?.()
+    .then(() => screen.orientation.lock?.(screen.orientation.type)).catch(() => {});
+};
+$('center').onclick = () => zero = raw;
+document.querySelectorAll('button:not(#lang), .pad span, #st').forEach(e => e.dataset.z = e.textContent);
+setLang(location.hash.slice(1) || saved() || guess());
+$('lang').onclick = () => { setLang(lang === 'en' ? 'zh' : 'en'); history.replaceState(null, '', '#' + lang); };
+</script>
+</html>
