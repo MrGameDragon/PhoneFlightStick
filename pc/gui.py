@@ -3,7 +3,7 @@ import tkinter as tk
 from aiohttp import web
 import server
 
-VERSION = "2.2"  # 发布新版时改成和 GitHub Release 的 Tag 一致
+VERSION = "2.3"  # 发布新版时改成和 GitHub Release 的 Tag 一致
 REPO = "MrGameDragon/PhoneFlightStick"
 
 TEXT = {

@@ -79,7 +79,7 @@ function connect() {
 }
 connect();
 const send = o => ws.readyState === 1 && ws.send(JSON.stringify(o));
-setInterval(() => send({ pitch, roll, yaw, thr }), 33);
+setInterval(() => send({ pitch, roll, yaw, thr }), 16);
 
 let synced = false, lastAtt = 0;
 function attitude(pitchDeg, rollDeg) {
@@ -123,6 +123,29 @@ knob($('stick'), .5, .5); knob($('rud'), .5, .5); knob($('thr'), .5, 1);
 
 document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => send({ cmd: b.dataset.c }));
 
+// One Euro 滤波:手静止时压抖动,动作快时几乎不延迟
+function euro() {
+  let x, dx = 0, t;
+  return (v, time) => {
+    if (x === undefined) { x = v; t = time; return v; }
+    const dt = Math.max(0.001, (time - t) / 1000), a = c => 1 / (1 + 1 / (2 * Math.PI * c * dt));
+    t = time;
+    dx += a(1) * ((v - x) / dt - dx);
+    return x += a(1.2 + 4 * Math.abs(dx)) * (v - x);
+  };
+}
+let fr = euro(), fp = euro(), wantR = 0, wantP = 0, last = 0;
+function frame(time) {  // 按屏幕刷新率补间,让画面和输出连续
+  const k = 1 - Math.exp(-Math.min(100, time - last) / 40);
+  last = time;
+  if (tilt) {
+    roll += (wantR - roll) * k;
+    pitch += (wantP - pitch) * k;
+    knob($('stick'), (roll + 1) / 2, (pitch + 1) / 2);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 function orient(e) {
   if (e.beta === null) return;
   const b = e.beta * Math.PI / 180, g = e.gamma * Math.PI / 180;
@@ -131,23 +154,20 @@ function orient(e) {
   const a = screen.orientation?.angle ?? window.orientation ?? 0;
   const [right, up] = a === 90 ? [-y, x] : (a === 270 || a === -90) ? [y, -x] : a === 180 ? [-x, -y] : [x, y];
   const now = { r: Math.atan2(-right, Math.hypot(up, z)), p: Math.atan2(up, z) };
-  // 平滑滤波:小抖动压得重,大动作跟得快
-  const mix = (old, v) => old + (v - old) * Math.min(1, 0.08 + Math.abs(v - old) * 1.5);
-  raw = raw ? { r: mix(raw.r, now.r), p: mix(raw.p, now.p) } : now;
+  raw = { r: fr(now.r, e.timeStamp), p: fp(now.p, e.timeStamp) };
   if (!tilt) return;
   zero ??= raw;
-  const shape = (v, deg) => {  // 中心死区 4%,中间段更柔和
-    const x = clamp(v / (deg * Math.PI / 180)), m = Math.max(0, Math.abs(x) - 0.04) / 0.96;
+  const shape = (v, deg) => {  // 中心死区 2%,中间段更柔和
+    const x = clamp(v / (deg * Math.PI / 180)), m = Math.max(0, Math.abs(x) - 0.02) / 0.98;
     return Math.sign(x) * m * (0.6 + 0.4 * m * m);
   };
-  roll = shape(raw.r - zero.r, 45);   // 倾斜45度 = 满舵
-  pitch = shape(raw.p - zero.p, 30);  // 倾斜30度 = 满杆
-  knob($('stick'), (roll + 1) / 2, (pitch + 1) / 2);
+  wantR = shape(raw.r - zero.r, 45);   // 倾斜45度 = 满舵
+  wantP = shape(raw.p - zero.p, 30);  // 倾斜30度 = 满杆
 }
 $('tilt').onclick = async () => {
   if (!tilt && window.DeviceOrientationEvent?.requestPermission &&
       await DeviceOrientationEvent.requestPermission() !== 'granted') return;
-  tilt = !tilt; zero = raw = null; roll = pitch = 0; knob($('stick'), .5, .5);
+  tilt = !tilt; zero = raw = null; fr = euro(); fp = euro(); wantR = wantP = 0; roll = pitch = 0; knob($('stick'), .5, .5);
   set($('tilt'), '倾斜操控:' + (tilt ? '开' : '关'));
   $('tilt').classList.toggle('on', tilt);
   addEventListener('deviceorientation', orient);
