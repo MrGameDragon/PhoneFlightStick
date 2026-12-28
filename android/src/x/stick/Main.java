@@ -18,6 +18,36 @@ public class Main extends Activity {
       }
     });
     home("");
+    checkUpdate();
+  }
+  static boolean newer(String a, String b) {
+    String[] x = a.split("\\."), y = b.split("\\.");
+    for (int i = 0; i < Math.max(x.length, y.length); i++) {
+      int m = i < x.length ? Integer.parseInt(x[i]) : 0, n = i < y.length ? Integer.parseInt(y[i]) : 0;
+      if (m != n) return m > n;
+    }
+    return false;
+  }
+  void checkUpdate() {
+    new Thread() { public void run() {
+      try {
+        java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(
+          "https://api.github.com/repos/MrGameDragon/PhoneFlightStick/releases/latest").openConnection();
+        c.setConnectTimeout(5000); c.setReadTimeout(5000);
+        final JSONObject o = new JSONObject(new java.util.Scanner(c.getInputStream(), "UTF-8").useDelimiter("\\A").next());
+        final String tag = o.getString("tag_name").replaceFirst("^[vV]", "");
+        final String url = o.getString("html_url");
+        String now = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        if (!newer(tag, now) || !url.startsWith("https://github.com/")) return;
+        runOnUiThread(new Runnable() { public void run() {
+          if (isFinishing() || isDestroyed()) return;
+          new AlertDialog.Builder(Main.this).setTitle("发现新版本 / Update available: " + tag)
+            .setPositiveButton("下载 / Download", new DialogInterface.OnClickListener() {
+              public void onClick(DialogInterface d, int w) { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
+            }).setNegativeButton("以后 / Later", null).show();
+        } });
+      } catch (Exception e) { /* 没网或还没有 Release 时不打扰用户 */ }
+    } }.start();
   }
   void home(String hash) {
     web.removeJavascriptInterface("BT");

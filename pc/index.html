@@ -5,32 +5,39 @@
 <title>X-Plane 手机摇杆</title>
 <style>
 *{box-sizing:border-box;margin:0;user-select:none;-webkit-user-select:none}
-html,body{height:100%;overflow:hidden;touch-action:none;background:#14181c;color:#eef2f4;font:14px system-ui,sans-serif}
-main{display:grid;height:100%;gap:12px;padding:12px max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left));
-grid-template:"thr top stick" auto "thr btns stick" 1fr "thr rud stick" 60px / 84px 1fr minmax(0,44vw)}
-.pad{position:relative;overflow:hidden;background:#0b0e11;border:3px solid #3b444c;border-radius:18px;touch-action:none;box-shadow:inset 0 0 18px #000}
-.pad span{position:absolute;left:0;right:0;top:7px;text-align:center;font-size:12px;text-shadow:0 1px 3px #000;pointer-events:none}
-.pad i{position:absolute;z-index:2;width:52px;height:52px;margin:-26px;border-radius:50%;border:4px solid #ffb000;background:#14181c99;box-shadow:0 3px 10px #000a;pointer-events:none}
-.pad i::after{content:"";position:absolute;inset:18px;border-radius:50%;background:#ffb000}
-#thr{grid-area:thr}
-#thr::before{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--v,0%);background:linear-gradient(#ffb000,#a85d00);opacity:.55}
-#thr i{width:70px;height:28px;margin:-14px -35px;border:0;border-radius:6px;background:repeating-linear-gradient(#e8edf0 0 4px,#8d99a3 4px 6px)}
-#thr i::after{display:none}
-#thr b{position:absolute;bottom:8px;left:0;right:0;text-align:center;text-shadow:0 1px 3px #000}
-#stick{grid-area:stick;background:#000}
+html,body{height:100%;overflow:hidden;touch-action:none;background:radial-gradient(circle at 50% 0,#12294a,#060e1c 70%);color:#eef4ff;font:600 14px system-ui,sans-serif}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:8vh;background:#0e2444;clip-path:polygon(0 70%,7% 30%,14% 75%,22% 45%,32% 100%,68% 100%,78% 40%,86% 75%,93% 25%,100% 65%,100% 100%,0 100%);pointer-events:none}
+main{display:grid;height:100%;gap:8px;padding:8px max(10px,env(safe-area-inset-right)) 6vh max(10px,env(safe-area-inset-left));
+grid-template:"thr top brand" auto "thr btns stick" 1fr "thr rud stick" 62px / 92px 1fr minmax(0,43vw)}
+.box,.pad,#btns button{border:2px solid #1f5fae;border-radius:14px;background:linear-gradient(#17294a,#0b1528);box-shadow:0 0 10px #1677ff55,inset 0 0 12px #0008}
+.pad{position:relative;touch-action:none}
+.pad i{position:absolute;z-index:2;pointer-events:none}
+#thrbox{grid-area:thr;display:flex;flex-direction:column;align-items:center;gap:20px;padding:8px 0;min-height:0}
+#thr{flex:1;align-self:stretch;margin:0 8px;border:0;background:none;box-shadow:none}
+#thr::before,#thr::after{content:"";position:absolute;left:50%;bottom:0;width:18px;margin-left:-9px;border-radius:9px}
+#thr::before{top:0;background:#1a2740}
+#thr::after{height:var(--v,0%);background:linear-gradient(90deg,#0a6cff,#19c3ff);box-shadow:0 0 12px #1e90ff}
+#thr i{left:50%!important;width:60px;height:28px;margin:-14px -30px;border-radius:9px;background:linear-gradient(#fff,#9fb0c8 45%,#eef4ff 55%,#8393ad)}
+#pct{font-size:18px}
+#top{grid-area:top;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#brand{grid-area:brand;align-self:center;justify-self:end;font:italic 900 18px system-ui;letter-spacing:3px;color:#cfe4ff;border-bottom:3px solid #1677ff;padding:0 6px 2px 30px}
+#st{font-size:12px;color:#ffb000}#st::before{content:"● "}#st.ok{color:#2bef4a}
+button{display:flex;align-items:center;justify-content:center;gap:8px;color:inherit;font:inherit;padding:7px 8px;border:2px solid #2a3d60;border-radius:11px;background:#14223c}
+button::before{content:"";width:18px;height:18px;flex:none;background:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+#lang{background:linear-gradient(#1b7bff,#0a4fd0);border-color:#4aa3ff}
+button:active,button.on{background:#1b7bff}
+#btns{grid-area:btns;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:7px;min-height:0}
+#rudbox{grid-area:rud;display:flex;align-items:center;gap:8px;padding:5px 8px}
+#rudbox b{color:#cfe4ff;font-size:22px}
+#rud{flex:1;align-self:stretch;border:0;box-shadow:none;background:#111f38;margin:0 4px}
+#rud i{width:48px;height:48px;margin:-24px;border-radius:50%;border:3px solid #2b8cff;box-shadow:0 0 14px #1e90ff;background:radial-gradient(#19b8ff 22%,#0b1528 26%)}
+#stick{grid-area:stick;overflow:hidden;background:#000;border-width:3px}
 .adi{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.roll{transform:rotate(calc(var(--r,0)*-35deg))}.pitch{transform:translateY(calc(var(--p,0)*80px))}
-#stick span{top:auto;bottom:7px;z-index:1}
-#stick i{width:40px;height:40px;margin:-20px;border:2px solid #fff8;background:none;box-shadow:none}#stick i::after{display:none}
-#rud{grid-area:rud;background:repeating-linear-gradient(90deg,#0000 0 calc(10% - 2px),#3b444c calc(10% - 2px) 10%) #0b0e11}
-#rud span{text-align:left;left:12px;top:19px}
-#top{grid-area:top;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-#st{font-size:12px;color:#7ee0a0}
-#btns{grid-area:btns;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-button{background:linear-gradient(#333d45,#232a30);color:inherit;border:1px solid #47525b;border-radius:10px;font:inherit;padding:8px;box-shadow:0 3px 0 #000}
-button:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
-button:active,button.on{background:#ffb000;color:#14181c}
-@media(orientation:portrait){main{grid-template:"top top" auto "btns btns" auto "thr stick" 1fr "rud rud" 70px / 90px 1fr}}
+.roll{transform:rotate(calc(var(--r,0)*-60deg))}.pitch{transform:translateY(calc(var(--p,0)*120px))}
+#stick .lbl{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:1;background:#0b1528cc;padding:4px 14px;border-radius:14px;font-size:12px}
+#stick i{width:40px;height:40px;margin:-20px;border:2px solid #fff8;border-radius:50%}
+@media(orientation:portrait){main{grid-template:"top top" auto "btns btns" auto "thr stick" 1fr "rud rud" 70px / 92px 1fr}#brand{display:none}}
+[data-c=flapsUp]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%202l8%209h-5v11H9V11H4z%27/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%202l8%209h-5v11H9V11H4z%27/%3E%3C/svg%3E")}[data-c=flapsDown]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%2022l-8-9h5V2h6v11h5z%27/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%2022l-8-9h5V2h6v11h5z%27/%3E%3C/svg%3E")}[data-c=trimDown]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M5%203h14l-7%208zM5%2012h14l-7%209z%27/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M5%203h14l-7%208zM5%2012h14l-7%209z%27/%3E%3C/svg%3E")}[data-c=trimUp]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%203l7%208H5zM12%2011l5%208H7zM7%2020h10v2H7z%27/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%203l7%208H5zM12%2011l5%208H7zM7%2020h10v2H7z%27/%3E%3C/svg%3E")}[data-c=gear]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M10%202h4l1%203%203-1%202%204-3%202v4l3%202-2%204-3-1-1%203h-4l-1-3-3%201-2-4%203-2v-4L3%208l2-4%203%201zM12%208a4%204%200%20100%208%204%204%200%20000-8z%27/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M10%202h4l1%203%203-1%202%204-3%202v4l3%202-2%204-3-1-1%203h-4l-1-3-3%201-2-4%203-2v-4L3%208l2-4%203%201zM12%208a4%204%200%20100%208%204%204%200%20000-8z%27/%3E%3C/svg%3E")}[data-c=brake]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%203a9%209%200%20100%2018%209%209%200%20000-18zM12%205a7%207%200%20110%2014%207%207%200%20010-14zM9%207h4a3.5%203.5%200%20010%207h-2v3H9zM11%209v3h2a1.5%201.5%200%20000-3z%27/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%203a9%209%200%20100%2018%209%209%200%20000-18zM12%205a7%207%200%20110%2014%207%207%200%20010-14zM9%207h4a3.5%203.5%200%20010%207h-2v3H9zM11%209v3h2a1.5%201.5%200%20000-3z%27/%3E%3C/svg%3E")}[data-c=reverse]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%205v14L2%2012zM22%205v14l-10-7z%27/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%205v14L2%2012zM22%205v14l-10-7z%27/%3E%3C/svg%3E")}#center::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M11%202h2v4h-2zM11%2018h2v4h-2zM2%2011h4v2H2zM18%2011h4v2h-4zM12%208a4%204%200%20100%208%204%204%200%20000-8z%27/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M11%202h2v4h-2zM11%2018h2v4h-2zM2%2011h4v2H2zM18%2011h4v2h-4zM12%208a4%204%200%20100%208%204%204%200%20000-8z%27/%3E%3C/svg%3E")}#tilt::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M7%202h10v20H7zM9%205v13h6V5z%27/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M7%202h10v20H7zM9%205v13h6V5z%27/%3E%3C/svg%3E")}#lang::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%202a10%2010%200%20100%2020%2010%2010%200%20000-20zM4%2011h16v2H4zM11%204h2v16h-2z%27/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%202a10%2010%200%20100%2020%2010%2010%200%20000-20zM4%2011h16v2H4zM11%204h2v16h-2z%27/%3E%3C/svg%3E")}
 </style>
 <main>
   <div id="top"><button id="lang">EN</button><button id="tilt">倾斜操控:关</button><button id="center">回中校准</button><b id="st">连接中</b></div>
@@ -40,13 +47,14 @@ button:active,button.on{background:#ffb000;color:#14181c}
     <button data-c="gear">起落架</button><button data-c="brake">停机刹车</button>
     <button data-c="reverse" style="grid-column:1/-1">反推 开/关</button>
   </div>
-  <div class="pad" id="thr"><span>油门</span><b id="pct">0%</b><i></i></div>
-  <div class="pad" id="stick"><svg class="adi" viewBox="-190 -190 380 380" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#0a4fa8"/><stop offset="1" stop-color="#3d9be0"/></linearGradient></defs><g class="roll"><g class="pitch"><rect x="-600" y="-600" width="1200" height="600" fill="url(#sk)"/><rect x="-600" y="0" width="1200" height="600" fill="#7a4a21"/><path d="M-600 0L600 0" stroke="#fff" stroke-width="3"/><g fill="#fff" font-size="15" text-anchor="middle"><path d="M-40 80L40 80" stroke="#fff" stroke-width="2.5"/><text x="-56" y="85">20</text><text x="56" y="85">20</text><path d="M-11 70L11 70" stroke="#fff" stroke-width="2.5"/><path d="M-22 60L22 60" stroke="#fff" stroke-width="2.5"/><path d="M-11 50L11 50" stroke="#fff" stroke-width="2.5"/><path d="M-40 40L40 40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="45">10</text><text x="56" y="45">10</text><path d="M-11 30L11 30" stroke="#fff" stroke-width="2.5"/><path d="M-22 20L22 20" stroke="#fff" stroke-width="2.5"/><path d="M-11 10L11 10" stroke="#fff" stroke-width="2.5"/><path d="M-11 -10L11 -10" stroke="#fff" stroke-width="2.5"/><path d="M-22 -20L22 -20" stroke="#fff" stroke-width="2.5"/><path d="M-11 -30L11 -30" stroke="#fff" stroke-width="2.5"/><path d="M-40 -40L40 -40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="-35">10</text><text x="56" y="-35">10</text><path d="M-11 -50L11 -50" stroke="#fff" stroke-width="2.5"/><path d="M-22 -60L22 -60" stroke="#fff" stroke-width="2.5"/><path d="M-11 -70L11 -70" stroke="#fff" stroke-width="2.5"/><path d="M-40 -80L40 -80" stroke="#fff" stroke-width="2.5"/><text x="-56" y="-75">20</text><text x="56" y="-75">20</text></g></g></g></svg><svg class="adi" viewBox="-190 -190 380 380"><path d="M-129.9 -75.0L-145.5 -84.0" stroke="#fff" stroke-width="2.5"/><path d="M-106.1 -106.1L-113.1 -113.1" stroke="#fff" stroke-width="2.5"/><path d="M-75.0 -129.9L-84.0 -145.5" stroke="#fff" stroke-width="2.5"/><path d="M-51.3 -141.0L-54.7 -150.4" stroke="#fff" stroke-width="2.5"/><path d="M-26.0 -147.7L-27.8 -157.6" stroke="#fff" stroke-width="2.5"/><path d="M26.0 -147.7L27.8 -157.6" stroke="#fff" stroke-width="2.5"/><path d="M51.3 -141.0L54.7 -150.4" stroke="#fff" stroke-width="2.5"/><path d="M75.0 -129.9L84.0 -145.5" stroke="#fff" stroke-width="2.5"/><path d="M106.1 -106.1L113.1 -113.1" stroke="#fff" stroke-width="2.5"/><path d="M129.9 -75.0L145.5 -84.0" stroke="#fff" stroke-width="2.5"/><path d="M-150 0" /><path d="M-129.9 -75" /><path d="M0 -150l-9 -15h18z" fill="#fff"/><g class="roll"><path d="M0 -149l-10 17h20z" fill="#ffd400" stroke="#000"/></g><g fill="#111" stroke="#ffd400" stroke-width="3"><path d="M-125 -5H-55V22H-65V5H-125Z"/><path d="M125 -5H55V22H65V5H125Z"/><rect x="-6" y="-6" width="12" height="12"/></g></svg><span>操纵杆(下拉抬头)</span><i></i></div>
-  <div class="pad" id="rud"><span>方向舵</span><i></i></div>
+  <div class="box" id="thrbox"><span class="lbl">油门</span><div class="pad" id="thr"><i></i></div><b id="pct">0%</b></div>
+  <div id="brand">FLIGHT STICK</div>
+  <div class="pad" id="stick"><svg class="adi" viewBox="-190 -190 380 380" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="sk" gradientUnits="userSpaceOnUse" x1="0" y1="-300" x2="0" y2="0"><stop offset="0" stop-color="#063a86"/><stop offset="1" stop-color="#3d9be0"/></linearGradient><clipPath id="cl"><rect x="-105" y="-112" width="210" height="250"/></clipPath></defs><g class="roll"><g class="pitch"><rect x="-900" y="-900" width="1800" height="900" fill="url(#sk)"/><rect x="-900" y="0" width="1800" height="900" fill="#7a4a21"/><path d="M-900 0H900" stroke="#fff" stroke-width="3"/></g></g><g clip-path="url(#cl)"><g class="roll"><g class="pitch" fill="#fff" font-size="15" text-anchor="middle"><path d="M-40 360H40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="365">90</text><text x="56" y="365">90</text><path d="M-40 320H40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="325">80</text><text x="56" y="325">80</text><path d="M-40 280H40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="285">70</text><text x="56" y="285">70</text><path d="M-40 240H40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="245">60</text><text x="56" y="245">60</text><path d="M-40 200H40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="205">50</text><text x="56" y="205">50</text><path d="M-40 160H40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="165">40</text><text x="56" y="165">40</text><path d="M-40 120H40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="125">30</text><text x="56" y="125">30</text><path d="M-11 110H11" stroke="#fff" stroke-width="2.5"/><path d="M-22 100H22" stroke="#fff" stroke-width="2.5"/><path d="M-11 90H11" stroke="#fff" stroke-width="2.5"/><path d="M-40 80H40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="85">20</text><text x="56" y="85">20</text><path d="M-11 70H11" stroke="#fff" stroke-width="2.5"/><path d="M-22 60H22" stroke="#fff" stroke-width="2.5"/><path d="M-11 50H11" stroke="#fff" stroke-width="2.5"/><path d="M-40 40H40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="45">10</text><text x="56" y="45">10</text><path d="M-11 30H11" stroke="#fff" stroke-width="2.5"/><path d="M-22 20H22" stroke="#fff" stroke-width="2.5"/><path d="M-11 10H11" stroke="#fff" stroke-width="2.5"/><path d="M-11 -10H11" stroke="#fff" stroke-width="2.5"/><path d="M-22 -20H22" stroke="#fff" stroke-width="2.5"/><path d="M-11 -30H11" stroke="#fff" stroke-width="2.5"/><path d="M-40 -40H40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="-35">10</text><text x="56" y="-35">10</text><path d="M-11 -50H11" stroke="#fff" stroke-width="2.5"/><path d="M-22 -60H22" stroke="#fff" stroke-width="2.5"/><path d="M-11 -70H11" stroke="#fff" stroke-width="2.5"/><path d="M-40 -80H40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="-75">20</text><text x="56" y="-75">20</text><path d="M-11 -90H11" stroke="#fff" stroke-width="2.5"/><path d="M-22 -100H22" stroke="#fff" stroke-width="2.5"/><path d="M-11 -110H11" stroke="#fff" stroke-width="2.5"/><path d="M-40 -120H40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="-115">30</text><text x="56" y="-115">30</text><path d="M-40 -160H40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="-155">40</text><text x="56" y="-155">40</text><path d="M-40 -200H40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="-195">50</text><text x="56" y="-195">50</text><path d="M-40 -240H40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="-235">60</text><text x="56" y="-235">60</text><path d="M-40 -280H40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="-275">70</text><text x="56" y="-275">70</text><path d="M-40 -320H40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="-315">80</text><text x="56" y="-315">80</text><path d="M-40 -360H40" stroke="#fff" stroke-width="2.5"/><text x="-56" y="-355">90</text><text x="56" y="-355">90</text></g></g></g><path d="M-129.9 -75A150 150 0 0 1 129.9 -75" fill="none" stroke="#fff" stroke-width="2"/></svg><svg class="adi" viewBox="-190 -190 380 380"><path d="M-129.9 -75.0L-145.5 -84.0" stroke="#fff" stroke-width="2.5"/><path d="M-106.1 -106.1L-113.1 -113.1" stroke="#fff" stroke-width="2.5"/><path d="M-75.0 -129.9L-84.0 -145.5" stroke="#fff" stroke-width="2.5"/><path d="M-51.3 -141.0L-54.7 -150.4" stroke="#fff" stroke-width="2.5"/><path d="M-26.0 -147.7L-27.8 -157.6" stroke="#fff" stroke-width="2.5"/><path d="M26.0 -147.7L27.8 -157.6" stroke="#fff" stroke-width="2.5"/><path d="M51.3 -141.0L54.7 -150.4" stroke="#fff" stroke-width="2.5"/><path d="M75.0 -129.9L84.0 -145.5" stroke="#fff" stroke-width="2.5"/><path d="M106.1 -106.1L113.1 -113.1" stroke="#fff" stroke-width="2.5"/><path d="M129.9 -75.0L145.5 -84.0" stroke="#fff" stroke-width="2.5"/><path d="M-150 0" /><path d="M-129.9 -75" /><path d="M0 -150l-9 -15h18z" fill="#fff"/><g class="roll"><path d="M0 -149l-10 17h20z" fill="#ffd400" stroke="#000"/></g><g fill="#111" stroke="#ffd400" stroke-width="3"><path d="M-125 -5H-55V22H-65V5H-125Z"/><path d="M125 -5H55V22H65V5H125Z"/><rect x="-6" y="-6" width="12" height="12"/></g></svg><span class="lbl">操纵杆(下拉抬头)</span><i></i></div>
+  <div class="box" id="rudbox"><span class="lbl">方向舵</span><b>‹</b><div class="pad" id="rud"><i></i></div><b>›</b></div>
 </main>
 <script>
 const $ = id => document.getElementById(id);
-const EN = {'倾斜操控:关':'Tilt: off','倾斜操控:开':'Tilt: on','回中校准':'Center','连接中':'Connecting','已连接':'Connected','已断开,重连中':'Reconnecting',
+const EN = {'地平仪已同步 X-Plane':'Horizon synced with X-Plane','倾斜操控:关':'Tilt: off','倾斜操控:开':'Tilt: on','回中校准':'Center','连接中':'Connecting','已连接':'Connected','已断开,重连中':'Reconnecting',
 '收襟翼':'Flaps up','放襟翼':'Flaps down','配平低头':'Trim down','配平抬头':'Trim up','起落架':'Gear','停机刹车':'Park brake','反推 开/关':'Reverse on/off',
 '油门':'THR','操纵杆(下拉抬头)':'Stick (pull down = nose up)','方向舵':'Rudder','蓝牙已连接':'BT connected','蓝牙未连接':'BT disconnected','正在尝试连接电脑':'Connecting to PC','等待电脑连接':'Waiting for PC'};
 let lang; const T = s => lang === 'en' ? EN[s] || s : s;
@@ -59,24 +67,38 @@ function setLang(l) {
 }
 const saved = () => { try { return localStorage.lang; } catch (e) {} };
 const guess = () => navigator.language.startsWith('zh') ? 'zh' : 'en';
-const st = z => set($('st'), z);
+const st = z => { set($('st'), z); $('st').className = z.includes('已连接') ? 'ok' : ''; };
 let pitch = 0, roll = 0, yaw = 0, thr = null, tilt = false, raw = null, zero = null, ws;
 const clamp = v => Math.max(-1, Math.min(1, v));
 
 function connect() {
   ws = new WebSocket(`wss://${location.host}/ws`);
   ws.onopen = () => st('已连接');
+  ws.onmessage = e => { const m = JSON.parse(e.data); if (m.att) attitude(...m.att); };
   ws.onclose = () => { st('已断开,重连中'); setTimeout(connect, 1500); };
 }
 connect();
 const send = o => ws.readyState === 1 && ws.send(JSON.stringify(o));
 setInterval(() => send({ pitch, roll, yaw, thr }), 33);
 
+let synced = false, lastAtt = 0;
+function attitude(pitchDeg, rollDeg) {
+  if (!synced) { synced = true; set(document.querySelector('#stick .lbl'), '地平仪已同步 X-Plane'); }
+  lastAtt = Date.now();
+  $('stick').style.setProperty('--p', pitchDeg / 30);
+  $('stick').style.setProperty('--r', rollDeg / 60);
+}
+setInterval(() => {
+  if (!synced || Date.now() - lastAtt < 1500) return;
+  synced = false;
+  set(document.querySelector('#stick .lbl'), '操纵杆(下拉抬头)');
+  $('stick').style.setProperty('--p', pitch); $('stick').style.setProperty('--r', roll);
+}, 500);
 function knob(el, x, y) {
   const k = el.querySelector('i');
   k.style.left = x * 100 + '%';
   k.style.top = y * 100 + '%';
-  if (el.id === 'stick') { el.style.setProperty('--r', x * 2 - 1); el.style.setProperty('--p', y * 2 - 1); }
+  if (el.id === 'stick' && !synced) { el.style.setProperty('--r', x * 2 - 1); el.style.setProperty('--p', y * 2 - 1); }
   if (el.id === 'thr') { el.style.setProperty('--v', (1 - y) * 100 + '%'); $('pct').textContent = Math.round((1 - y) * 100) + '%'; }
 }
 function pad(el, move, end) {
@@ -108,17 +130,24 @@ function orient(e) {
   const x = -Math.cos(b) * Math.sin(g), y = Math.sin(b), z = Math.cos(b) * Math.cos(g);
   const a = screen.orientation?.angle ?? window.orientation ?? 0;
   const [right, up] = a === 90 ? [-y, x] : (a === 270 || a === -90) ? [y, -x] : a === 180 ? [-x, -y] : [x, y];
-  raw = { r: Math.atan2(-right, Math.hypot(up, z)), p: Math.atan2(up, z) };
+  const now = { r: Math.atan2(-right, Math.hypot(up, z)), p: Math.atan2(up, z) };
+  // 平滑滤波:小抖动压得重,大动作跟得快
+  const mix = (old, v) => old + (v - old) * Math.min(1, 0.08 + Math.abs(v - old) * 1.5);
+  raw = raw ? { r: mix(raw.r, now.r), p: mix(raw.p, now.p) } : now;
   if (!tilt) return;
   zero ??= raw;
-  roll = clamp((raw.r - zero.r) / (35 * Math.PI / 180));   // 倾斜35度 = 满舵
-  pitch = clamp((raw.p - zero.p) / (25 * Math.PI / 180));  // 倾斜25度 = 满杆
+  const shape = (v, deg) => {  // 中心死区 4%,中间段更柔和
+    const x = clamp(v / (deg * Math.PI / 180)), m = Math.max(0, Math.abs(x) - 0.04) / 0.96;
+    return Math.sign(x) * m * (0.6 + 0.4 * m * m);
+  };
+  roll = shape(raw.r - zero.r, 45);   // 倾斜45度 = 满舵
+  pitch = shape(raw.p - zero.p, 30);  // 倾斜30度 = 满杆
   knob($('stick'), (roll + 1) / 2, (pitch + 1) / 2);
 }
 $('tilt').onclick = async () => {
   if (!tilt && window.DeviceOrientationEvent?.requestPermission &&
       await DeviceOrientationEvent.requestPermission() !== 'granted') return;
-  tilt = !tilt; zero = null; roll = pitch = 0; knob($('stick'), .5, .5);
+  tilt = !tilt; zero = raw = null; roll = pitch = 0; knob($('stick'), .5, .5);
   set($('tilt'), '倾斜操控:' + (tilt ? '开' : '关'));
   $('tilt').classList.toggle('on', tilt);
   addEventListener('deviceorientation', orient);
@@ -126,7 +155,7 @@ $('tilt').onclick = async () => {
     .then(() => screen.orientation.lock?.(screen.orientation.type)).catch(() => {});
 };
 $('center').onclick = () => zero = raw;
-document.querySelectorAll('button:not(#lang), .pad span, #st').forEach(e => e.dataset.z = e.textContent);
+document.querySelectorAll('button:not(#lang), span.lbl, #st').forEach(e => e.dataset.z = e.textContent);
 setLang(location.hash.slice(1) || saved() || guess());
 $('lang').onclick = () => { setLang(lang === 'en' ? 'zh' : 'en'); history.replaceState(null, '', '#' + lang); };
 </script>

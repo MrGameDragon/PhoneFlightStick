@@ -38,6 +38,39 @@ def release():
     dref("sim/operation/override/override_joystick", 0)
 
 
+ATTITUDE = ("sim/flightmodel/position/theta", "sim/flightmodel/position/phi")  # 俯仰, 坡度
+
+
+async def attitude():
+    """向 X-Plane 订阅飞机姿态,转发给手机。"""
+    att, got, asked = [0.0, 0.0], 0.0, 0.0
+    udp.setblocking(False)
+    while True:
+        await asyncio.sleep(0.05)
+        if not clients:
+            continue
+        try:
+            if time.time() - asked > 2:  # 定期重新订阅,X-Plane 重启后也能恢复
+                asked = time.time()
+                for i, name in enumerate(ATTITUDE):
+                    udp.sendto(struct.pack("<5sii400s", b"RREF\0", 20, i, name.encode()), XPLANE)
+            while True:
+                data = udp.recv(2048)
+                if data[:4] == b"RREF":
+                    for offset in range(5, len(data) - 7, 8):
+                        i, value = struct.unpack_from("<if", data, offset)
+                        if i in (0, 1):
+                            att[i], got = value, time.time()
+        except OSError:  # 暂时没有数据,或 X-Plane 没开
+            pass
+        if time.time() - got < 1:
+            for ws in list(clients):
+                try:
+                    await ws.send_json({"att": att})
+                except (ConnectionError, RuntimeError):
+                    pass
+
+
 async def index(request):
     return web.FileResponse(HERE / "index.html")
 
@@ -79,8 +112,10 @@ async def watchdog(app):
                 release()  # 手机锁屏或信号中断时交还控制权
             stale = now_stale
     task = asyncio.create_task(loop())
+    reader = asyncio.create_task(attitude())
     yield
     task.cancel()
+    reader.cancel()
     release()
 
 

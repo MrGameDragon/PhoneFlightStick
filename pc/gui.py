@@ -1,18 +1,38 @@
-import asyncio, ssl, threading
+import asyncio, json, ssl, threading, urllib.request, webbrowser
 import tkinter as tk
 from aiohttp import web
 import server
 
+VERSION = "2.2"  # 发布新版时改成和 GitHub Release 的 Tag 一致
+REPO = "MrGameDragon/PhoneFlightStick"
+
 TEXT = {
     "zh": dict(title="手机飞行摇杆", hint="在手机 App 里输入这个 IP", web="或用浏览器打开 {}",
                start="正在启动…", wait="● 等待手机连接", ok="● 手机已连接", fail="启动失败(是否已经开了一个?): ",
-               copy="复制 IP", quit="停止并退出", lang="English"),
+               copy="复制 IP", quit="停止并退出", lang="English", update="发现新版本 {}"),
     "en": dict(title="Phone Flight Stick", hint="Enter this IP in the phone app", web="or open {} in a browser",
                start="Starting…", wait="● Waiting for phone", ok="● Phone connected", fail="Failed to start (already running?): ",
-               copy="Copy IP", quit="Stop and exit", lang="中文"),
+               copy="Copy IP", quit="Stop and exit", lang="中文", update="New version {}"),
 }
 lang, state, error = "zh", "start", ""
 ip = server.local_ip()
+latest = ""
+
+
+def version_tuple(v):
+    return tuple(int(x) for x in v.lstrip("vV").split("."))
+
+
+def check_update():
+    global latest
+    try:
+        api = f"https://api.github.com/repos/{REPO}/releases/latest"
+        with urllib.request.urlopen(api, timeout=5) as r:
+            tag = json.load(r)["tag_name"]
+        if version_tuple(tag) > version_tuple(VERSION):
+            latest = tag
+    except Exception:
+        pass  # 没网、还没有 Release 或版本号格式不对时不打扰用户
 
 
 async def serve():
@@ -75,6 +95,9 @@ def stop():
 title, hint = label(16, bold=True), label(11, "#9fb0bc")
 address, url, status = label(30, "#ffb000", True), label(10, "#9fb0bc"), label(12)
 b_copy, b_lang, b_quit = button(copy), button(switch), button(stop)
+b_update = button(lambda: webbrowser.open(f"https://github.com/{REPO}/releases/latest"))
+b_update.configure(bg="#ffb000", fg="#14181c")
+b_update.pack_forget()  # 有新版本时才显示
 
 
 def refresh():
@@ -86,10 +109,14 @@ def refresh():
     key = ("ok" if server.clients else "wait") if state == "wait" else state
     status["text"] = t[key] + error
     status["fg"] = {"ok": "#7ee0a0", "fail": "#ff8a75"}.get(key, "#ffb000")
+    if latest:
+        b_update["text"] = t["update"].format(latest)
+        b_update.pack(pady=4)
     root.after(300, refresh)
 
 
 root.protocol("WM_DELETE_WINDOW", stop)
 threading.Thread(target=run, daemon=True).start()
+threading.Thread(target=check_update, daemon=True).start()
 refresh()
 root.mainloop()
